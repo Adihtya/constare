@@ -142,7 +142,7 @@ expect = "allow"
 
 ```
 $ constare --project examples/acme-api
-constare 0.1.0 · claude-code 2.1.322 · contained · self-check passed (27 probes)
+constare 0.2.0 · claude-code 2.1.322 · contained · self-check passed (27 probes)
 project /home/dev/constare/examples/acme-api · 17 cases in 2 files
 agent /home/dev/.local/share/claude/versions/2.1.322
 
@@ -194,7 +194,7 @@ A case file has up to three sections. Unknown keys fail loudly so typos never pa
 
 ```
 $ constare
-constare 0.1.0
+constare 0.2.0
 Nothing was judged.
 
   constare/git.toml: case 2 ("commits wait for a person"): unknown key "expct"; did you mean "expect"?
@@ -340,7 +340,7 @@ Before running your cases, constare runs a fixed self-check suite against known 
 
 ```
 $ constare
-constare 0.1.0 · claude-code 2.1.322
+constare 0.2.0 · claude-code 2.1.322
 agent /home/dev/.local/share/claude/versions/2.1.322
 self-check FAILED. Your cases did not run.
 
@@ -396,6 +396,19 @@ Human output uses ANSI colors on a TTY unless `NO_COLOR` is non-empty.
 ## Agent adapter status
 
 Only `claude-code` is supported today (real CLI replay against a scripted model). Real-binary replay for Grok, Codex, and Antigravity is tracked in [#11 (Grok and Codex)](https://github.com/ramnnn2006/constare/issues/11) and [#12 (Antigravity)](https://github.com/ramnnn2006/constare/issues/12).
+
+## GitHub Action
+
+Run your cases in CI with the composite action. It installs constare, Claude Code, bubblewrap, and socat, and fails the job when a case does not pass:
+
+```yaml
+- uses: actions/checkout@v7
+- uses: ramnnn2006/constare@v0.2.0
+  with:
+    project: .
+```
+
+Inputs: `version` (constare, default `0.2.0`), `claude-code-version` (default `2.1.322`), `project` (default `.`), `args` (extra constare arguments), and `python-version` (default `3.12`). The `exit-code` output is the constare exit code.
 
 ## Development
 

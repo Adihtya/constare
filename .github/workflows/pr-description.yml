@@ -153,7 +153,7 @@ jobs:
               owner, repo, issue_number: prNumber, per_page: 100,
             });
             const previous = comments.find((c) => c.user && c.user.type === "Bot" && (c.body || "").includes(MARKER));
-            const star = "⭐ If you like the project, a star on the repo would mean a lot.";
+            const star = "⭐If you like the project, a *star* on the repo would mean a lot.";
 
             if (problems.length === 0) {
               core.info("PR description follows the template.");

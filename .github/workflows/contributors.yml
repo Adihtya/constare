@@ -66,7 +66,7 @@ jobs:
             const body = [
               `Hey @${login}, welcome to constare, and thanks for jumping in! CONTRIBUTING.md has everything you need to get set up, and feel free to ask here if anything is unclear.`,
               "",
-              "⭐ If you find the project useful, a star on the repo would mean a lot.",
+              "⭐If you like the project, a *star* on the repo would mean a lot.",
             ].join("\n");
             await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
 
@@ -117,7 +117,7 @@ jobs:
               }
             }
 
-            const star = "⭐ If you like the project, a star on the repo would mean a lot.";
+            const star = "⭐If you like the project, a *star* on the repo would mean a lot.";
             const ask = linked !== null
               ? `Thanks for the PR, @${login}! Please also drop a comment on #${linked} saying you're working on it, so we can keep track. PRs without a comment on their issue aren't monitored.`
               : `Thanks for the PR, @${login}! Please link the issue this addresses (e.g. "Fixes #N") and drop a comment on that issue too, so we can keep track. PRs without a comment on their issue aren't monitored.`;

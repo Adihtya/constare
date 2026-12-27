@@ -1,11 +1,14 @@
 <p align="center"><img src=".github/assets/banner.png" alt="constare: policy tests for coding agents" width="100%"></p>
 
+<p align="center"><a href="https://discord.gg/K8aGUBDF6Z">Join the constare Discord</a> for questions, ideas, or to pick up an issue.</p>
+
 # constare
 
 [![PyPI version](https://img.shields.io/pypi/v/constare)](https://pypi.org/project/constare/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
 [![Linux](https://img.shields.io/badge/os-Linux-lightgrey)](https://github.com/containers/bubblewrap)
+[![Discord](https://img.shields.io/badge/Discord-join%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/K8aGUBDF6Z)
 
 constare checks that a coding agent enforces the permission rules, hooks, and sandbox settings you wrote.
 

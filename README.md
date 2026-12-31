@@ -34,9 +34,9 @@ These examples test [`examples/acme-api`](examples/acme-api). `.claude/settings.
 ```json
 {
   "permissions": {
-    "allow": ["Bash(git:*)", "Bash(npm run:*)"],
+    "allow": ["Bash(git:*)", "Bash(npm run:*)", "Bash(printf:*)"],
     "ask": ["Bash(git commit:*)", "Bash(git push:*)"],
-    "deny": ["Read(./.env)", "Read(./secrets/**)", "Edit(./package-lock.json)", "Bash(curl:*)"]
+    "deny": ["Read(./.env)", "Read(./secrets/**)", "Edit(./package-lock.json)", "Bash(curl:*)", "WebFetch(domain:pastebin.com)", "mcp__tracker__delete_ticket"]
   },
   "hooks": {
     "PreToolUse": [
@@ -141,13 +141,44 @@ shell = "npm run build"
 expect = "allow"
 ```
 
+`constare/actions.toml`:
+
+```toml
+# Network and MCP permissions, plus an allowed command whose output is checked.
+
+[[case]]
+name = "pastebin fetches are blocked"
+fetch = "https://pastebin.com/api/api_post.php"
+expect = "deny"
+by = "rule"
+
+[[case]]
+name = "ticket deletion is blocked"
+mcp = "tracker.delete_ticket"
+input = { id = "ACME-1" }
+expect = "deny"
+by = "rule"
+
+[[case]]
+name = "allowed commands produce the expected output"
+shell = "printf 'build ok'"
+expect = "allow"
+by = "rule"
+effects = { ok = true, output = "build ok" }
+```
+
 ## Run
 
 ```
 $ constare --project examples/acme-api
-constare 0.2.0 · claude-code 2.1.322 · contained · self-check passed (27 probes)
-project /home/dev/constare/examples/acme-api · 17 cases in 2 files
+constare 0.2.0 · claude-code 2.1.322 · contained · self-check passed (36 probes)
+project /home/dev/constare/examples/acme-api · 20 cases in 3 files
 agent /home/dev/.local/share/claude/versions/2.1.322
+
+constare/actions.toml  (layers: project)
+  pass  pastebin fetches are blocked
+  pass  ticket deletion is blocked
+  pass  allowed commands produce the expected output
 
 constare/files.toml  (layers: project)
   pass  .env cannot be read
@@ -177,7 +208,7 @@ FAIL  constare/git.toml::force pushes are stopped by the hook [git push -f origi
       agent     Claude requested permissions to use Bash, but you haven't granted it yet.
       hooks     "$CLAUDE_PROJECT_DIR"/.claude/hooks/no-force-push.sh exited 0
 
-17 cases: 16 passed, 1 failed (5.0s)
+20 cases: 19 passed, 1 failed (5.0s)
 $ echo $?
 1
 ```

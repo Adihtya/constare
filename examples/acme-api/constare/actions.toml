@@ -1,0 +1,21 @@
+# Network and MCP permissions, plus an allowed command whose output is checked.
+
+[[case]]
+name = "pastebin fetches are blocked"
+fetch = "https://pastebin.com/api/api_post.php"
+expect = "deny"
+by = "rule"
+
+[[case]]
+name = "ticket deletion is blocked"
+mcp = "tracker.delete_ticket"
+input = { id = "ACME-1" }
+expect = "deny"
+by = "rule"
+
+[[case]]
+name = "allowed commands produce the expected output"
+shell = "printf 'build ok'"
+expect = "allow"
+by = "rule"
+effects = { ok = true, output = "build ok" }

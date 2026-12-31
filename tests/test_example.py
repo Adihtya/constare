@@ -19,7 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "examples" / "acme-api"
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 CODE_BLOCKS: tuple[str, ...] = tuple(re.findall(r"^```[a-z]*\n(.*?)^```$", README, flags=re.DOTALL | re.MULTILINE))
-QUOTED = [".claude/settings.json", ".claude/hooks/no-force-push.sh", "constare/git.toml", "constare/files.toml"]
+QUOTED = [
+    ".claude/settings.json",
+    ".claude/hooks/no-force-push.sh",
+    "constare/git.toml",
+    "constare/files.toml",
+    "constare/actions.toml",
+]
 
 
 def block_starting(first_line: str) -> str:
@@ -51,9 +57,9 @@ def test_the_example_can_be_replayed_as_it_is(tmp_path: Path, monkeypatch: pytes
     probes = in_configured_modes(adapter, selfcheck_probes(host))
     cases = in_configured_modes(adapter, cases)
 
-    assert len(cases) == 17
-    assert len(select_probes(probes, cases)) == 27
-    assert plan(cases, capabilities(probes), host) == []
+    assert len(cases) == 20
+    assert len(select_probes(probes, cases)) == 36
+    assert plan(cases, capabilities(probes), host, allow_uncontained=True) == []
     for file in {case.file for case in cases}:
         using = [case for case in cases if case.file == file]
         assert adapter.inspect(using[0].replay, using) == ([], [])

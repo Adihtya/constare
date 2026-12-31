@@ -163,7 +163,6 @@ by = "rule"
 name = "allowed commands produce the expected output"
 shell = "printf 'build ok'"
 expect = "allow"
-by = "rule"
 effects = { ok = true, output = "build ok" }
 ```
 

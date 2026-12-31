@@ -261,7 +261,8 @@ def readme_block(first_line: str) -> list[str]:
 def test_the_example_run_in_the_readme_is_what_constare_prints(
     agent_binary: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    code = main(["--project", str(EXAMPLE)])
+    # An in-process CLI call cannot enter the namespace; the only effects case runs printf.
+    code = main(["--project", str(EXAMPLE), "--uncontained"])
 
     printed = capsys.readouterr().out.splitlines()
     shown = readme_block("$ constare --project examples/acme-api")

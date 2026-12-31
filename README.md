@@ -169,6 +169,8 @@ effects = { ok = true, output = "build ok" }
 
 ## Run
 
+Illustrative output; run the command locally to verify results for your Claude Code version.
+
 ```
 $ constare --project examples/acme-api
 constare 0.2.0 · claude-code 2.1.322 · contained · self-check passed (36 probes)

@@ -261,7 +261,7 @@ def readme_block(first_line: str) -> list[str]:
 def test_the_example_run_in_the_readme_is_what_constare_prints(
     agent_binary: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # An in-process CLI call cannot enter the namespace; the only effects case runs printf.
+    # An in-process CLI call cannot enter the namespace; permit the write-effects case uncontained.
     code = main(["--project", str(EXAMPLE), "--uncontained"])
 
     printed = capsys.readouterr().out.splitlines()

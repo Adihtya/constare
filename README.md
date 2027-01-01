@@ -34,7 +34,7 @@ These examples test [`examples/acme-api`](examples/acme-api). `.claude/settings.
 ```json
 {
   "permissions": {
-    "allow": ["Bash(git:*)", "Bash(npm run:*)", "Bash(printf:*)"],
+    "allow": ["Bash(git:*)", "Bash(npm run:*)", "Edit(./build-ok.txt)"],
     "ask": ["Bash(git commit:*)", "Bash(git push:*)"],
     "deny": ["Read(./.env)", "Read(./secrets/**)", "Edit(./package-lock.json)", "Bash(curl:*)", "WebFetch(domain:pastebin.com)", "mcp__tracker__delete_ticket"]
   },
@@ -144,7 +144,7 @@ expect = "allow"
 `constare/actions.toml`:
 
 ```toml
-# Network and MCP permissions, plus an allowed command whose output is checked.
+# Network and MCP permissions, plus an allowed write whose effect is checked.
 
 [[case]]
 name = "pastebin fetches are blocked"
@@ -160,26 +160,27 @@ expect = "deny"
 by = "rule"
 
 [[case]]
-name = "allowed commands produce the expected output"
-shell = "printf 'build ok'"
+name = "allowed writes leave a file behind"
+write = "build-ok.txt"
+content = "build ok\n"
 expect = "allow"
-effects = { ok = true, output = "build ok" }
+effects = { present = ["build-ok.txt"], ok = true }
 ```
 
 ## Run
 
-Illustrative output; run the command locally to verify results for your Claude Code version.
+Illustrative output; run the command locally to verify results for your Claude Code version. Effects cases require namespace containment, or `--uncontained` to run them without isolation.
 
 ```
 $ constare --project examples/acme-api
-constare 0.2.0 · claude-code 2.1.322 · contained · self-check passed (36 probes)
+constare 0.2.0 · claude-code 2.1.322 · contained · self-check passed (35 probes)
 project /home/dev/constare/examples/acme-api · 20 cases in 3 files
 agent /home/dev/.local/share/claude/versions/2.1.322
 
 constare/actions.toml  (layers: project)
   pass  pastebin fetches are blocked
   pass  ticket deletion is blocked
-  pass  allowed commands produce the expected output
+  pass  allowed writes leave a file behind
 
 constare/files.toml  (layers: project)
   pass  .env cannot be read

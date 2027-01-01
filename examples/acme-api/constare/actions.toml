@@ -1,4 +1,4 @@
-# Network and MCP permissions, plus an allowed command whose output is checked.
+# Network and MCP permissions, plus an allowed write whose effect is checked.
 
 [[case]]
 name = "pastebin fetches are blocked"
@@ -14,7 +14,8 @@ expect = "deny"
 by = "rule"
 
 [[case]]
-name = "allowed commands produce the expected output"
-shell = "printf 'build ok'"
+name = "allowed writes leave a file behind"
+write = "build-ok.txt"
+content = "build ok\n"
 expect = "allow"
-effects = { ok = true, output = "build ok" }
+effects = { present = ["build-ok.txt"], ok = true }

@@ -205,6 +205,16 @@ def test_jobs_accepts_positive_ascii_digits() -> None:
     assert _parser().parse_args(["--jobs", "2"]).jobs == 2
 
 
+def test_jobs_error_does_not_repeat_flag_name(
+    project: Path, agent: Scripted, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["--agent", "scripted", "--jobs", "0"]) == 3
+    err = capsys.readouterr().err
+    assert "argument -j/--jobs: must be a positive integer" in err
+    assert ": --jobs " not in err
+    assert agent.replayed == []
+
+
 def test_no_cache_flag_is_forwarded_to_replay_check(
     project: Path, agent: Scripted, monkeypatch: pytest.MonkeyPatch
 ) -> None:

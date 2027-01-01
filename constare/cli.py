@@ -53,13 +53,13 @@ def _write_stdout(text: str) -> None:
 
 def _positive_ascii_jobs(value: str) -> int:
     if not value.isascii() or not value.isdecimal():
-        raise argparse.ArgumentTypeError("--jobs must be a positive integer")
+        raise argparse.ArgumentTypeError("must be a positive integer")
     try:
         jobs = int(value)
     except ValueError as error:
-        raise argparse.ArgumentTypeError("--jobs must be a positive integer") from error
+        raise argparse.ArgumentTypeError("must be a positive integer") from error
     if jobs <= 0:
-        raise argparse.ArgumentTypeError("--jobs must be a positive integer")
+        raise argparse.ArgumentTypeError("must be a positive integer")
     return jobs
 
 
